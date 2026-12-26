@@ -56,7 +56,7 @@ public abstract class LibDataChannel {
         setSctpSettingsNative(s.recvBufferSize, s.sendBufferSize, s.maxChunksOnQueue, s.initialCongestionWindow,
             s.maxBurst, s.congestionControlModule, s.delayedSackTimeMs, s.minRetransmitTimeoutMs,
             s.maxRetransmitTimeoutMs, s.initialRetransmitTimeoutMs, s.maxRetransmitAttempts, s.heartbeatIntervalMs,
-            s.cwndBasedMaxBurst);
+            s.cwndBasedMaxBurst, s.minCongestionWindow);
     }
 
     private static native void setSctpSettingsNative(int recvBufferSize, int sendBufferSize, int maxChunksOnQueue,
@@ -64,7 +64,8 @@ public abstract class LibDataChannel {
                                                      int congestionControlModule, int delayedSackTimeMs,
                                                      int minRetransmitTimeoutMs, int maxRetransmitTimeoutMs,
                                                      int initialRetransmitTimeoutMs, int maxRetransmitAttempts,
-                                                     int heartbeatIntervalMs, int cwndBasedMaxBurst);
+                                                     int heartbeatIntervalMs, int cwndBasedMaxBurst,
+                                                     int minCongestionWindow);
 
     /**
      * Initializes the library by loading the native library.

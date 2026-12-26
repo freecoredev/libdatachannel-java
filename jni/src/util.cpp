@@ -67,7 +67,7 @@ JNIEXPORT void JNICALL Java_tel_schich_libdatachannel_LibDataChannel_setSctpSett
         const jint initialCongestionWindow, const jint maxBurst, const jint congestionControlModule,
         const jint delayedSackTimeMs, const jint minRetransmitTimeoutMs, const jint maxRetransmitTimeoutMs,
         const jint initialRetransmitTimeoutMs, const jint maxRetransmitAttempts, const jint heartbeatIntervalMs,
-        const jint cwndBasedMaxBurst) {
+        const jint cwndBasedMaxBurst, const jint minCongestionWindow) {
     rtcSctpSettings settings{};
     settings.recvBufferSize = recvBufferSize;
     settings.sendBufferSize = sendBufferSize;
@@ -82,5 +82,6 @@ JNIEXPORT void JNICALL Java_tel_schich_libdatachannel_LibDataChannel_setSctpSett
     settings.maxRetransmitAttempts = maxRetransmitAttempts;
     settings.heartbeatIntervalMs = heartbeatIntervalMs;
     settings.cwndBasedMaxBurst = cwndBasedMaxBurst;
+    settings.minCongestionWindow = minCongestionWindow;
     wrap_error(env, "rtcSetSctpSettings", rtcSetSctpSettings(&settings));
 }

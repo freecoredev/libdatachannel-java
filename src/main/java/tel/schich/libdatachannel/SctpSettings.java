@@ -14,7 +14,7 @@ public final class SctpSettings {
 
   final int recvBufferSize, sendBufferSize, maxChunksOnQueue, initialCongestionWindow, maxBurst,
       congestionControlModule, delayedSackTimeMs, minRetransmitTimeoutMs, maxRetransmitTimeoutMs,
-      initialRetransmitTimeoutMs, maxRetransmitAttempts, heartbeatIntervalMs, cwndBasedMaxBurst;
+      initialRetransmitTimeoutMs, maxRetransmitAttempts, heartbeatIntervalMs, cwndBasedMaxBurst, minCongestionWindow;
 
   private SctpSettings(Builder b) {
     this.recvBufferSize = b.recvBufferSize;
@@ -30,6 +30,7 @@ public final class SctpSettings {
     this.maxRetransmitAttempts = b.maxRetransmitAttempts;
     this.heartbeatIntervalMs = b.heartbeatIntervalMs;
     this.cwndBasedMaxBurst = b.cwndBasedMaxBurst;
+    this.minCongestionWindow = b.minCongestionWindow;
   }
 
   public static Builder builder() {
@@ -44,13 +45,14 @@ public final class SctpSettings {
         ", delayedSackTimeMs=" + delayedSackTimeMs + ", minRetransmitTimeoutMs=" + minRetransmitTimeoutMs +
         ", maxRetransmitTimeoutMs=" + maxRetransmitTimeoutMs + ", initialRetransmitTimeoutMs=" +
         initialRetransmitTimeoutMs + ", maxRetransmitAttempts=" + maxRetransmitAttempts +
-        ", heartbeatIntervalMs=" + heartbeatIntervalMs + ", cwndBasedMaxBurst=" + cwndBasedMaxBurst + "}";
+        ", heartbeatIntervalMs=" + heartbeatIntervalMs + ", cwndBasedMaxBurst=" + cwndBasedMaxBurst +
+        ", minCongestionWindow=" + minCongestionWindow + "}";
   }
 
   public static final class Builder {
     private int recvBufferSize, sendBufferSize, maxChunksOnQueue, initialCongestionWindow, maxBurst,
         delayedSackTimeMs, minRetransmitTimeoutMs, maxRetransmitTimeoutMs, initialRetransmitTimeoutMs,
-        maxRetransmitAttempts, heartbeatIntervalMs, cwndBasedMaxBurst;
+        maxRetransmitAttempts, heartbeatIntervalMs, cwndBasedMaxBurst, minCongestionWindow;
     private int congestionControlModule = -1;
 
     private Builder() {
@@ -144,6 +146,15 @@ public final class SctpSettings {
      */
     public Builder cwndBasedMaxBurst(boolean enabled) {
       this.cwndBasedMaxBurst = enabled ? 1 : -1;
+      return this;
+    }
+
+    /**
+     * Smallest congestion window a loss shrinks to, in MTUs. By default a timeout leaves a single one, so traffic
+     * that has to arrive in time waits many round trips for the window to open again.
+     */
+    public Builder minCongestionWindow(int mtus) {
+      this.minCongestionWindow = mtus;
       return this;
     }
 
